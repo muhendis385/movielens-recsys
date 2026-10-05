@@ -1,0 +1,24 @@
+# Proje Kararları
+
+## Veri Setim: MovieLens 1M
+- Kaynak: GroupLens
+- Neden: Kullanıcı-film etkileşimi içeriyor, öneri sistemi için yeterli bir veri seti. Aslında Retailrocket seçecektim fakat bu projede kullandığım veri setine göre daha ağır ve riskli olduğu için vazgeçtim.
+
+## Veritabanı: PostgreSQL 16
+- İlişkisel yapı, güçlü indeksleme, JSONB desteği.
+- Türler için ilişkisel tablo ile JSONB karşılaştırması yapılacak.
+
+## Backend/API: Python + FastAPI
+- ML kodu da Python olduğu için tek dil, tek bağımlılık seti.
+- Model eğitimi API dışında ayrı bir komutla çalışmış olacak; sonuçlar database'e yazılacak, API database'den verileri okuyacak.
+
+## Etkileşim tanımı
+- Puan >= 4 "beğendi" kabul edilecek (implicit feedback).
+- Zaman bazlı train/test ayrımı yapılacak.
+
+## Algoritmalar
+- Baseline: popülerlik
+- Ana model: item-based collaborative filtering (cosine similarity)
+
+## Dağıtım
+- Docker Compose, tek makine, çok container.
