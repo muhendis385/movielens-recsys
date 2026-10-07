@@ -27,3 +27,22 @@ RAPOR:
   → İndeks kullanılmış olsa da performans kazancı sorgunun yapısına ve veri miktarına bağlıdır.
 
 İndeksler her sorguyu otomatik olarak hızlandırmaz. S2 ve S3'te belirgin performans artışı sağlanırken, S4'te indeks kullanımı performans artışı sağlamamış ve S5'te indeks kullanımı sorgunun çalışma süresini **%12** azaltmıştır. PostgreSQL sorgu maliyetine göre indeks kullanıp kullanmamaya karar vermektedir.
+
+
+
+SQL filtreleme:
+  Satır sayısı: 575281
+  fetch_sec: 0.7863
+
+Pandas filtreleme:
+  Satır sayısı: 575281
+  fetch_sec: 1.2389
+
+
+           Satır         Fetch Sec.
+SQL        575281          0.7863
+
+PANDAS     575281          1.2389 
+
+
+  - SQL filtreleme ile Pandas filtreleme süreleri test edilmiştir. (SQL 0.7863 sn ve 1.2389 sn). Ancak Pandas yöntemi tüm kayıtları veritabanından çekip filtrelediği için daha fazla veri transferine neden olmaktadır. Tek ölçümdeki küçük süre farkı ölçüm dalgalanması olarak değerlendirilebilir; filtrelemenin SQL tarafında yapılması veri transferini azaltması açısından daha uygun yaklaşımdır. 

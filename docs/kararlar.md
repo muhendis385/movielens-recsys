@@ -22,3 +22,11 @@
 
 ## Dağıtım
 - Docker Compose, tek makine, çok container.
+
+**Beğenme tanımı**: Puanı 4 veya 5 olan etkileşimler "beğendi" (1) sayılacak, matriste yalnızca bunlar olacak. Model "kullanıcı bunu beğenir mi?" sorusuna cevap arayacak (implicit feedback).
+
+**Minimum eşik**: En az 5 beğenisi olan kullanıcılar ve en az 5 kez beğenilmiş filmler kalacak. Çok az veriyle öneri yapılamaz, bu seyrekliği de biraz azaltır.
+
+**Zaman bazlı ayrım**: Her kullanıcının beğenilerini zamana göre sıralayıp son %20'sini teste ayıracağız. Rastgele ayrım geleceği bilmeden eğitip geçmişi tahmin ettirir, bu da sonuçları gerçekçi olmayan şekilde şişirir.
+
+**Test filtresi**: Test setinde olup train'de hiç görülmemiş filmler (cold-start) çıkarılacak, çünkü collaborative filtering bu filmleri öneremez. Kaç satırın düştüğünü raporlayacağız.
