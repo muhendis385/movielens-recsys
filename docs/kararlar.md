@@ -30,3 +30,10 @@
 **Zaman bazlı ayrım**: Her kullanıcının beğenilerini zamana göre sıralayıp son %20'sini teste ayıracağız. Rastgele ayrım geleceği bilmeden eğitip geçmişi tahmin ettirir, bu da sonuçları gerçekçi olmayan şekilde şişirir.
 
 **Test filtresi**: Test setinde olup train'de hiç görülmemiş filmler (cold-start) çıkarılacak, çünkü collaborative filtering bu filmleri öneremez. Kaç satırın düştüğünü raporlayacağız.
+
+
+## Modeller (Hafta 4)
+- Baseline: popülerlik (train'de en çok beğenilen, kullanıcının görmediği filmler)
+- Ana model: item-based CF, cosine similarity, n_neighbors=50 (test setine bakmadan, önceden seçildi)
+- n_neighbors=20 ve 100 hassasiyet analizi için denendi; en iyiyi test sonucuna göre seçmedik.
+- Öneri sayısı: K=10

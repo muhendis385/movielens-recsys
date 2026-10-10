@@ -1,4 +1,3 @@
-DROP TABLE IF EXISTS recommendations, model_runs, movie_genres, genres, ratings, movies, user CASCADE;
 
 CREATE TABLE users (
     user_id     INTEGER PRIMARY KEY,
