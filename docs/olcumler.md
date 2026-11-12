@@ -46,3 +46,23 @@ PANDAS     575281          1.2389
 
 
   - SQL filtreleme ile Pandas filtreleme süreleri test edilmiştir. (SQL 0.7863 sn ve 1.2389 sn). Ancak Pandas yöntemi tüm kayıtları veritabanından çekip filtrelediği için daha fazla veri transferine neden olmaktadır. Tek ölçümdeki küçük süre farkı ölçüm dalgalanması olarak değerlendirilebilir; filtrelemenin SQL tarafında yapılması veri transferini azaltması açısından daha uygun yaklaşımdır. 
+
+
+
+### Hafta 5: pipeline
+Train matrisi: (6034, 3125), test beğeni sayısı: 112428
+ run_id        model  precision@10  recall@10  f1@10  ndcg@10  coverage  egitim_saniyesi  db_yazma_saniyesi
+     16   popularity        0.0658     0.0415 0.0415   0.0749     0.027             0.00               1.07
+     17  item_knn_10        0.0812     0.0698 0.0596   0.0985     0.195             0.18               1.37
+     18  item_knn_20        0.0806     0.0663 0.0578   0.0975     0.165             0.18               1.42
+     19  item_knn_50        0.0804     0.0640 0.0568   0.0965     0.140             0.18               1.38
+     20 item_knn_100        0.0809     0.0635 0.0564   0.0971     0.118             0.18               1.34
+
+Değerlendiren kullanıcı sayısı: 6034
+
+run_id      satir   kullanici
+    16	    60340	  6034
+    17	    60340	  6034
+    18	    60340	  6034
+    19	    60340	  6034
+    20	    60340	  6034

@@ -46,6 +46,7 @@ class ItemKNN:
 
 
 def recommend(model, train, k=10, batch=1000):
+    #batch = 1000 # her seferinde kaç kullanıcı için öneri yapılacak
     """Her kullanıcı için, daha önce beğendikleri hariç ilk k filmi döndürür.
     Dönen indeksler matris indeksleridir (gerçek movie_id değil)."""
     n_users = train.shape[0]

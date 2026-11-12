@@ -61,7 +61,7 @@ def filter_min_counts(df, min_user, min_item):
         df = df[keep]
 
 
-def temporal_split(df, test_fraction):
+def temporal_split(df, test_fraction): #zamansal ayrılma
     """Her kullanıcının en son etkileşimlerini teste ayırır."""
     df = df.sort_values(["user_id", "rated_at", "movie_id"]).reset_index(drop=True)
     pos = df.groupby("user_id").cumcount()

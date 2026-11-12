@@ -37,3 +37,14 @@
 - Ana model: item-based CF, cosine similarity, n_neighbors=50 (test setine bakmadan, önceden seçildi)
 - n_neighbors=20 ve 100 hassasiyet analizi için denendi; en iyiyi test sonucuna göre seçmedik.
 - Öneri sayısı: K=10
+
+## Değerlendirme (Hafta 5)
+- K = 10
+- Metrikler kullanıcı bazında hesaplanıp ortalaması alınır (macro average). Test setinde en az 1 beğenisi olan kullanıcılar dahil.
+- Precision@10 = ilk 10 öneride isabet sayısı / 10
+- Recall@10 = isabet sayısı / kullanıcının test setindeki beğeni sayısı
+- F1@10 = kullanıcı bazlı F1'in ortalaması
+- NDCG@10 = ikili ilgi ile; DCG = Σ rel_i / log2(i+1), i = 1..10; ideal sıralamaya (IDCG) bölünür
+- Ana model n_neighbors=50 (Hafta 4'te önceden seçildi). 20 ve 100 hassasiyet analizi.
+- En iyi modeli test sonucuna bakıp "ana model" ilan etmiyoruz, üç değeri de raporlıyoruz.
+

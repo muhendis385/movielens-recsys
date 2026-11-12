@@ -30,9 +30,9 @@ print(ratings["rating"].value_counts().sort_index())
 per_user = ratings.groupby("user_id").size()
 per_movie = ratings.groupby("movie_id").size()
 print("\nKullanıcı başına puan sayısı (min / ortalama / medyan / max):",
-      per_user.min(), round(per_user.mean(), 1), per_user.median(), per_user.max())
+      per_user.min(), "/", round(per_user.mean(), 1), "/", per_user.median(), "/", per_user.max())
 print("Film başına puan sayısı (min / ortalama / medyan / max):",
-      per_movie.min(), round(per_movie.mean(), 1), per_movie.median(), per_movie.max())
+      per_movie.min(), "/", round(per_movie.mean(), 1), "/", per_movie.median(), "/", per_movie.max())
 
 sparsity = 1 - n_ratings / (n_users * n_movies)
 print("\nSeyreklik oranı:", round(sparsity * 100, 2), "%")
