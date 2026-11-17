@@ -1,10 +1,6 @@
-'''from ml.data import prepare
-
-if __name__ == "__main__":
-    p = prepare()
-    for key, value in p.stats.items():
-        print(f"{key}: {value}")'''
-
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
 
 from ml.data import load_positive_interactions, load_all_then_filter
 

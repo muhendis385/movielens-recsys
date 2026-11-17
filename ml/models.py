@@ -9,17 +9,17 @@ class PopularityModel:
     def __init__(self):
         self.name = "popularity"
 
-    def fit(self, train):
-        self.pop = np.asarray(train.sum(axis=0)).ravel().astype(np.float32)
+    def fit(self, train): 
+        self.populer = np.asarray(train.sum(axis=0)).ravel().astype(np.float32)
         return self
 
     def score(self, start, end):
-        return np.tile(self.pop, (end - start, 1))
+        return np.tile(self.populer, (end - start, 1))
 
 
 class ItemKNN:
     """Item-based CF: bir film, onu beğenen kullanıcı kümeleri benzer olan filmlere benzer."""
-
+    
     def __init__(self, n_neighbors=50):
         self.n_neighbors = n_neighbors
         self.name = f"item_knn_{n_neighbors}"
@@ -28,11 +28,11 @@ class ItemKNN:
         self.train = train
         # (film x film) cosine benzerliği; sütunlar = filmler olduğu için train.T alınır
         sim = cosine_similarity(train.T.tocsr(), dense_output=True).astype(np.float32)
-        np.fill_diagonal(sim, 0.0)  # bir film kendine benzer sayılmaz
+        np.fill_diagonal(sim, 0.0)  # kendine benzerlik 0 olsun mesela A filmi ile A filmi önerilmesin
 
         # Her film için yalnızca en benzer n_neighbors komşuyu tut
-        n = sim.shape[0]
-        k = min(self.n_neighbors, n - 1)
+        n = sim.shape[0] # film sayısı
+        k = min(self.n_neighbors, n - 1) #bir filmin kendisi hariç komşuları olabilir
         top = np.argpartition(sim, -k, axis=1)[:, -k:]
         mask = np.zeros_like(sim, dtype=bool)
         mask[np.arange(n)[:, None], top] = True
@@ -46,6 +46,7 @@ class ItemKNN:
 
 
 def recommend(model, train, k=10, batch=1000):
+    #k = 10 # her kullanıcı için kaç öneri döndürülecek
     #batch = 1000 # her seferinde kaç kullanıcı için öneri yapılacak
     """Her kullanıcı için, daha önce beğendikleri hariç ilk k filmi döndürür.
     Dönen indeksler matris indeksleridir (gerçek movie_id değil)."""

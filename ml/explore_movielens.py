@@ -1,5 +1,8 @@
-import pandas as pd
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
 
+import pandas as pd
 BASE = "data/ml-1m/"
 
 ratings = pd.read_csv(

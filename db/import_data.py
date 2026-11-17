@@ -6,6 +6,11 @@ import pandas as pd
 import psycopg
 from dotenv import load_dotenv
 
+'''import_data.py hakkında
+MovieLens 1M veri setini PostgreSQL'e aktarır.
+'''
+
+
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 DATA = ROOT / "data" / "ml-1m"

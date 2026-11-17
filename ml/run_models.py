@@ -1,3 +1,8 @@
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
+'''!!! Geçici (test, keşif ve kontrol amaçlı)!!! '''
+
+
 import time
 
 import numpy as np
@@ -11,7 +16,7 @@ from ml.models import ItemKNN, PopularityModel, recommend
 K = 10
 
 
-def quick_hit_rate(top_items, test):
+def quick_hit_rate(top_items, test): # quick_hit_rate: hızlı isabet oranı
     """Kullanıcıların kaçında ilk K öneri içinde en az 1 test filmi var?
     Gayri resmi bir kontrol. Resmi metrikler 5. haftada hesaplanacak."""
     hits, users = 0, 0
@@ -33,6 +38,7 @@ def check_no_seen(top_items, train):
 
 
 def load_titles(movie_ids):
+    # movie_id'leri alır ve bunların başlıklarını döndürür.
     sql = text("SELECT movie_id, title FROM movies WHERE movie_id IN :ids").bindparams(
         bindparam("ids", expanding=True)
     )
@@ -63,7 +69,7 @@ def main():
     print(f"\nTrain matrisi: {train.shape}, test beğeni sayısı: {test.nnz}\n")
 
     models = [PopularityModel()] + [ItemKNN(n) for n in (20, 50, 100)]
-    recs, rows = {}, []
+    recs, rows = {}, [] # recs: öneriler, rows: sonuçlar
 
     for model in models:
         t0 = time.perf_counter()
