@@ -66,3 +66,24 @@ run_id      satir   kullanici
     18	    60340	  6034
     19	    60340	  6034
     20	    60340	  6034
+
+### Hafta 6: api/measure.py
+→→→ 
+/metrics                     n= 50 medyan=  14 8 ms p95=  19.2 ms 
+/recommendations/{id}        n=200 medyan=  12.9 ms p95=  20.6 ms 
+/users/{id}/liked            n=200 medyan=   8.0 ms p95=  11.3 ms    
+
+# API Performans Testi Sonuçları
+
+API endpoint'leri üzerinde gerçekleştirilen performans testlerinde üç farklı endpoint değerlendirilmiştir.
+
+- **/metrics:** 50 istekte 14.8 ms medyan, 19.2 ms p95 yanıt süresi elde edilmiştir.
+- **/recommendations/{id}:** 200 istekte 12.9 ms medyan, 20.6 ms p95 yanıt süresi elde edilmiştir.
+- **/users/{id}/liked:** 200 istekte 8.0 ms medyan, 11.3 ms p95 yanıt süresi elde edilmiştir.
+
+# Değerlendirme
+
+Test sonuçlarına göre üç endpoint de düşük yanıt süreleri sergilemiştir. En düşük gecikme değerleri `/users/{id}/liked` endpoint'inde, en yüksek p95 değeri ise `/recommendations/{id}` endpoint'inde gözlemlenmiştir.
+
+Genel olarak API, gerçekleştirilen **sıralı istek** testlerinde başarılı bir performans göstermiştir.
+

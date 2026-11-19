@@ -48,3 +48,8 @@
 - Ana model n_neighbors=50 (Hafta 4'te önceden seçildi). 20 ve 100 hassasiyet analizi.
 - En iyi modeli test sonucuna bakıp "ana model" ilan etmiyoruz, üç değeri de raporlıyoruz.
 
+## Redis Kullanmama Kararı (Hafta 6)
+
+API performans testlerinde endpoint'lerin medyan yanıt süreleri 8–14.8 ms, p95 değerleri ise 11.3–20.6 ms aralığında ölçülmüştür. Mevcut performans değerleri yeterince düşük olduğundan, bu aşamada Redis gibi ek bir caching katmanı kullanmaya ihtiyaç duyulmamıştır.
+
+Redis entegrasyonu, mevcut performansın yetersiz kaldığı veya önbelleklemenin anlamlı bir iyileştirme sağlayacağı durumlarda yeniden değerlendirilebilir.
