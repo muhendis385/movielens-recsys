@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Öneri Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.css">
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.js.iife.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <!-- ARKA PLAN AURORA / NORTHERN LIGHTS KATMANI -->
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-ribbon ribbon-1"></div>
+        <div class="aurora-ribbon ribbon-2"></div>
+        <div class="aurora-ribbon ribbon-3"></div>
+    </div>
+
+    <!-- ÜST STÜDYO KOMUT BARI -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <line x1="2" y1="7" x2="7" y2="7"></line>
+                        <line x1="2" y1="17" x2="7" y2="17"></line>
+                        <line x1="17" y1="17" x2="22" y2="17"></line>
+                        <line x1="17" y1="7" x2="22" y2="7"></line>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Movielens-recsys <span class="brand-pill">RecSys</span></h1>
+                </div>
+            </div>
+
+            <form id="query-form" class="query-dock">
+                <div class="dock-field">
+                    <label for="user-id-input">Kullanıcı</label>
+                    <input type="number" id="user-id-input" min="1" placeholder="ID: 42" required>
+                </div>
+
+                <div class="dock-divider"></div>
+
+                <div class="dock-field">
+                    <label for="model-select">Model</label>
+                    <select id="model-select">
+                        <option value="item_knn_50">item_knn_50</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="fetch-btn" class="btn-primary">
+                    <span id="fetch-btn-label">Analiz Et</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="telemetry">
+                <span id="health-badge" class="telemetry-pill">
+                    <span class="status-dot"></span>
+                    <span id="health-text">Bağlanıyor</span>
+                </span>
+                <span id="latency-badge" class="telemetry-pill">-- ms</span>
+                <button type="button" id="toggle-token-btn" class="btn-icon" title="TMDB Poster API Anahtarı">
+                    <span id="token-dot" class="token-indicator"></span>
+                    <span>TMDB</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEKME & HIZLI ERİŞİM BARI -->
+    <div class="subbar">
+        <nav class="segmented-tabs" aria-label="Görünüm Seçimi">
+            <button class="tab-btn active" data-target="dashboard-view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Öneri & Zevk Profili</span>
+            </button>
+            <button class="tab-btn" data-target="metrics-view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Model Benchmark Metrikleri</span>
+            </button>
+        </nav>
+
+       <div class="context-hint">
+            <span>Hızlı Test ID:</span>
+            <button type="button" class="quick-user-btn" data-uid="1">#1</button>
+            <button type="button" class="quick-user-btn" data-uid="38">#38</button>
+            <button type="button" class="quick-user-btn" data-uid="100">#100</button>
+            <button type="button" class="quick-user-btn" data-uid="6036">#6036</button>
+            <button type="button" id="random-user-btn" class="quick-user-btn" title="Rastgele Kullanıcı ID seç ve analiz et">
+                Rastgele ID
+            </button>
+        </div>
+    </div>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="container">
+
+        <!-- TMDB Token Çekmecesi -->
+        <div id="token-drawer" class="token-drawer hidden">
+            <label for="tmdb-token-input" style="font-size: 0.82rem; font-weight: 700; color: var(--accent-amber);">
+                TMDB v4 Read Token:
+            </label>
+            <input type="password" id="tmdb-token-input" placeholder="eyJhbGciOiJIUzI1NiJ9...">
+            <button type="button" id="save-token-btn" class="btn-primary">Kaydet ve Posterleri Yenile</button>
+        </div>
+
+        <!-- Hata Mesaj Alanı -->
+        <div id="status-banner" class="banner hidden" role="alert"></div>
+
+        <!-- GÖRÜNÜM 1: ÖNERİLER VE KULLANICI GEÇMİŞİ -->
+        <section id="dashboard-view" class="view active">
+
+            <!-- Sol Sahne: Top-10 Öneriler -->
+            <div class="panel recommendations-panel">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <h2>Kişiselleştirilmiş Top-10 Öneri</h2>
+                        <span class="panel-subtitle">Seçili algoritmanın kullanıcı için ürettiği en yüksek skorlu tahminler</span>
+                    </div>
+                    <span id="active-run-info" class="run-badge hidden"></span>
+                </div>
+                <div id="recommendations-grid" class="movie-grid"></div>
+            </div>
+
+            <!-- Sağ Panel: Kullanıcının Geçmiş Beğenileri -->
+            <aside class="panel liked-panel">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <h2>Referans Zevk Profili</h2>
+                        <span class="panel-subtitle">En son beğendiği filmler (Puan ≥ 4)</span>
+                    </div>
+                    <span id="avg-rating-badge" class="avg-rating-pill hidden"></span>
+                </div>
+                <ul id="liked-list" class="liked-list"></ul>
+            </aside>
+
+        </section>
+
+        <!-- GÖRÜNÜM 2: MODEL METRİKLERİ & BENCHMARK -->
+        <section id="metrics-view" class="view hidden">
+            <div id="kpi-summary" class="kpi-grid"></div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <h2>Eğitilen Modeller ve Değerlendirme Matrisi</h2>
+                        <span class="panel-subtitle">PostgreSQL model_runs tablosundaki tüm deney sonuçları (Sütun liderleri yeşil vurgulanır)</span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Run ID</th>
+                                <th>Algoritma</th>
+                                <th>K (Öneri Sayısı)</th>
+                                <th>Precision@K</th>
+                                <th>Recall@K</th>
+                                <th>F1@K</th>
+                                <th>NDCG@K</th>
+                                <th>Eğitim Süresi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metrics-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+
+</body>
+</html>

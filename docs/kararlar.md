@@ -53,3 +53,22 @@
 API performans testlerinde endpoint'lerin medyan yanıt süreleri 8–14.8 ms, p95 değerleri ise 11.3–20.6 ms aralığında ölçülmüştür. Mevcut performans değerleri yeterince düşük olduğundan, bu aşamada Redis gibi ek bir caching katmanı kullanmaya ihtiyaç duyulmamıştır.
 
 Redis entegrasyonu, mevcut performansın yetersiz kaldığı veya önbelleklemenin anlamlı bir iyileştirme sağlayacağı durumlarda yeniden değerlendirilebilir.
+
+
+## Hafta 7: Arayüz kararları
+- **Framework'süz HTML/CSS/JS:** Arayüz yalnızca bir öneri ve metrik gösterimi olduğu için React gibi bir framework ve build adımı gereksizdi. Kurulum basit kalır, başkası projeyi tek komutla çalıştırabilir.
+- **Arayüz FastAPI ile sunuluyor:** `web/` klasörü `StaticFiles` ile `/app` adresinde yayınlanır, ana adres buraya yönlenir. Ayrı bir web sunucusu gerekmez. Sayfa ve API aynı adresten geldiği için CORS sorunu oluşmaz.
+- **Güvenli metin yazımı:** Veritabanından gelen film adları sayfaya `innerHTML` ile değil `textContent` ile yazılır. Böylece veritabanındaki metin HTML veya script olarak yorumlanamaz (XSS koruması).
+- **Gösterilen paneller:**
+  - Kullanıcı numarası ve model seçimiyle ilk 10 öneri (sıra, film adı, skor).
+  - Kullanıcının beğendiği filmler (en yeni 10), önerilerin mantıklı olup olmadığını görmek için.
+  - Seçilen model ile popülerlik modelinin yan yana karşılaştırması, ortak filmler vurgulanarak. Popülerlik yanlılığını görsel olarak göstermek için eklendi.
+  - Tüm modellerin metrik tablosu, her sütunda en iyi değer vurgulanarak.
+- **Hata yönetimi:** API'nin 404 ve 422 mesajları kullanıcıya sayfada gösterilir. API kapalıysa sayfa boş kalmaz, "API'ye ulaşılamıyor" mesajı ve durum rozeti görünür.
+- **Kapsam:** Arayüzün amacı model çıktılarını sistem üzerinde göstermek (PDF teknik adım 6). Görsel süsleme bilinçli olarak sınırlı tutuldu.
+
+
+**"ölçeklenebilirlik" bölümünde 25M için nelerin değişmesi gerekiyor:**
+- seyrek komşuluk hesabı
+- yaklaşık en yakın komşu yöntemleri
+- gerekirse cache
