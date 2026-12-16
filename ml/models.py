@@ -45,7 +45,7 @@ class ItemKNN:
         return scores.toarray().astype(np.float32, copy=False)
 
 
-def recommend(model, train, k=5, batch=1000):
+def recommend(model, train, k=10, batch=1000):
     #k = 10 # her kullanıcı için kaç öneri döndürülecek
     #batch = 1000 # her seferinde kaç kullanıcı için öneri yapılacak
     """Her kullanıcı için, daha önce beğendikleri hariç ilk k filmi döndürür.
