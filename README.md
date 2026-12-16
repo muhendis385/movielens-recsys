@@ -31,7 +31,7 @@ data/ml-1m/users.dat
 Depoyu klonlayın ve `.env` dosyasını oluşturun:
 
 ```powershell
-git clone https://github.com
+git clone https://github.com/muhendis385/movielens-recsys/
 cd movielens-recsys
 copy .env.example .env
 ```
