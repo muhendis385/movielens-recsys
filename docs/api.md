@@ -137,7 +137,10 @@ GET /recommendations/1?model=item_knn_50
   ]
 }
 ```
- 
+# uygulama değişikliği: önerilen filmlere tür (genres) eklendi. 
+- Yukarıdaki json'da genres bulunmadığı için bu bilgilendirme yapılmaktadır. Önerilenlerdeki listelenen filmlere ek olarak film tür bilgisi de eklendi, arayüz için JOIN ile çekilmektedir. 
+
+
 **`score` alanı:** Modelin ürettiği sıralama puanıdır. Item-based CF'de kullanıcının beğendiği filmlerin, bu filme olan cosine benzerliklerinin toplamıdır (1'i geçebilir). Popülerlik modelinde filmin train'deki beğeni sayısıdır. Skorlar modeller ve kullanıcılar arasında doğrudan karşılaştırılamaz, yalnızca bir kullanıcının kendi önerilerinin sırasını belirler.
  
 **Hata yanıtları**

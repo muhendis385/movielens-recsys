@@ -29,7 +29,7 @@ RAPOR:
 İndeksler her sorguyu otomatik olarak hızlandırmaz. S2 ve S3'te belirgin performans artışı sağlanırken, S4'te indeks kullanımı performans artışı sağlamamış ve S5'te indeks kullanımı sorgunun çalışma süresini **%12** azaltmıştır. PostgreSQL sorgu maliyetine göre indeks kullanıp kullanmamaya karar vermektedir.
 
 
-
+### Hafta 3: prepare_data.py çıktısı
 SQL filtreleme:
   Satır sayısı: 575281
   fetch_sec: 0.7863
@@ -87,3 +87,9 @@ Test sonuçlarına göre üç endpoint de düşük yanıt süreleri sergilemişt
 
 Genel olarak API, gerçekleştirilen **sıralı istek** testlerinde başarılı bir performans göstermiştir.
 
+### Hafta 8: NORMALIZE VE JSONB DENEYLERİ
+
+**Disk Boyutu bilgisi**
+movie_genres	499712
+genres	40960
+movies_doc	491520

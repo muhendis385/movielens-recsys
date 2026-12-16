@@ -14,7 +14,7 @@ def get_engine():
         "postgresql+psycopg",
         username="recsys",
         password=os.environ["POSTGRES_PASSWORD"],
-        host="localhost",
+        host=os.getenv("POSTGRES_HOST", "localhost"),
         port=int(os.getenv("POSTGRES_PORT", "5432")),
         database="recsys",
     )

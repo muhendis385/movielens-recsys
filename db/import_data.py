@@ -16,7 +16,7 @@ load_dotenv(ROOT / ".env")
 DATA = ROOT / "data" / "ml-1m"
 
 CONN = dict(
-    host="localhost",
+    host=os.getenv("POSTGRES_HOST", "localhost"),
     port=int(os.getenv("POSTGRES_PORT", "5432")),
     dbname="recsys",
     user="recsys",
