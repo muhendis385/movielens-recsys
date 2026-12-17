@@ -14,7 +14,7 @@ PostgreSQL veritabanı, Python tabanlı bir öneri modeli, FastAPI REST API ve t
 
 ## Veri Seti
 
-> **Önemli:** Bu depo veri setini içermez. [GroupLens MovieLens 1M](https://grouplens.org) sayfasından `ml-1m.zip` dosyasını indirip açın ve içindeki `ml-1m` klasörünü projenin `data/` klasörüne koyun.
+> **Önemli:** Bu depo veri setini içermez. [GroupLens MovieLens 1M](https://grouplens.org/datasets/movielens/) sayfasından `ml-1m.zip` dosyasını indirip açın ve içindeki `ml-1m` klasörünü projenin `data/` klasörüne koyun.
 
 Sonuç şu şekilde olmalıdır:
 
